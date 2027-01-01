@@ -1,12 +1,11 @@
 <!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow">
-<title>Hasil Laboratorium Demo</title><style>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Hasil Laboratorium Medika</title><style>
 :root{--bg:#eef6fb;--card:#fff;--ink:#14303d;--line:#d5e1e7;--main:#0a6ebd}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
 header{background:linear-gradient(120deg,#0a6ebd,#12a37f);color:#fff;padding:14px 16px;font-weight:700;font-size:1.2rem}
 main{max-width:640px;margin:auto;padding:12px}
 .box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;overflow-x:auto}
-.notice{margin:12px 0;background:#fff3cd;border:1px solid #e2bd62;border-radius:10px;padding:12px;font-weight:700;color:#5c4500}
 .num{font-size:3rem;font-weight:800;color:var(--main)}h2{font-size:1.05rem}
 table{width:100%;border-collapse:collapse;font-size:.9rem}td,th{padding:6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 .surat{background:#fff;color:#000;border:1px solid var(--line);padding:20px 16px;font-family:'Times New Roman',serif}
@@ -19,9 +18,9 @@ table{width:100%;border-collapse:collapse;font-size:.9rem}td,th{padding:6px;bord
 .ttd{display:flex;justify-content:space-between;gap:12px;text-align:center;margin-top:24px}
 .contoh{margin-top:20px;border:1px dashed #b3261e;color:#b3261e;text-align:center;font-weight:700;padding:6px;font-size:.85rem}
 button{margin-top:12px;width:100%;padding:12px;border:0;border-radius:8px;background:var(--main);color:#fff;font-size:1rem}
-@page{margin:12mm}@media print{header,button{display:none}body{background:#fff}main{padding:0;max-width:none}.surat{border:0}.notice{display:block!important}}
-</style></head><body><header>Laboratorium Demo</header><main id="v"><div class="notice">DEMO SAJA — bukan layanan laboratorium atau dokumen medis resmi. Jangan gunakan atau bagikan data pasien nyata.</div></main><script>
-const esc=s=>String(s).replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c]));
+@page{margin:12mm}@media print{header,button{display:none}body{background:#fff}main{padding:0;max-width:none}.surat{border:0}}
+</style></head><body><header>Laboratorium Medika</header><main id="v"></main><script>
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 // kunci, nama, satuan, rujukan L, rujukan P, kritis bawah, kritis atas, arti rendah, arti tinggi
 const TES=[
 ['hb','Hemoglobin','g/dL',[13,17],[12,15],7,20,'dapat mengarah ke anemia','dapat terkait dehidrasi atau darah terlalu kental'],
@@ -46,29 +45,29 @@ function kesimpulan(n){
 }
 function laporan(r){
   const n=nilai(r);
-  return `<div class="box"><h2>Laboratorium Demo: Hasil Simulasi</h2><p>${esc(r.nama)} (${r.jk==='P'?'Perempuan':'Laki-laki'})<br>No. ${esc(r.no)}, ${esc(r.tgl)}</p>
+  return `<div class="box"><h2>Laboratorium Klinik: Hasil Pemeriksaan</h2><p>${esc(r.nama)} (${r.jk==='P'?'Perempuan':'Laki-laki'})<br>No. ${esc(r.no)}, ${esc(r.tgl)}</p>
   ${r.gol?`<div>Golongan darah</div><div class="num">${esc(r.gol)}</div>`:''}
   ${n.length?'<table><tr><th>Pemeriksaan</th><th>Hasil</th><th>Rujukan</th><th>Keterangan</th></tr>'+n.map(a=>`<tr><td>${a.nama}</td><td>${a.x} ${a.sat}</td><td>${a.ruj}</td><td style="${a.ket==='Normal'?'':'color:#b3261e;font-weight:700'}">${a.ket}${a.arti?`<br><small>${a.arti}</small>`:''}</td></tr>`).join('')+'</table>':''}
   <p><b>${kesimpulan(n)}</b></p>${r.cat?`<p>Catatan dokter: ${esc(r.cat)}</p>`:''}<small>Keterangan ini bukan diagnosis. Diagnosis hanya ditentukan oleh dokter. Rujukan untuk orang dewasa.</small></div>`;
 }
 function surat(r){
   const n=nilai(r),gol=r.gol?esc(r.gol):'';
-  return `<div class="surat"><div class="kop"><div class="logo">+</div><div><h1>LABORATORIUM DEMO</h1>Simulasi hasil pemeriksaan<br>Bukan fasilitas kesehatan</div></div>
-  <h2>SIMULASI HASIL PEMERIKSAAN LABORATORIUM</h2><div class="nomor">CONTOH — bukan dokumen resmi</div>
+  return `<div class="surat"><div class="kop"><div class="logo">+</div><div><h1>LABORATORIUM MEDIKA</h1>Instalasi Laboratorium Klinik<br>Palembang, Sumatera Selatan</div></div>
+  <h2>SURAT HASIL PEMERIKSAAN LABORATORIUM</h2><div class="nomor">Nomor: LAB/${esc(r.no)}/${esc(r.tgl)}<br>CONTOH, bukan dokumen resmi</div>
   <table class="data"><tr><td>Nama pasien</td><td>: ${esc(r.nama)}</td></tr><tr><td>Jenis kelamin</td><td>: ${r.jk==='P'?'Perempuan':'Laki-laki'}</td></tr><tr><td>Nomor antrean</td><td>: ${esc(r.no)}</td></tr><tr><td>Tanggal periksa</td><td>: ${esc(r.tgl)}</td></tr>${gol?`<tr><td>Golongan darah</td><td>: <b>${gol}</b></td></tr>`:''}</table>
-  <p>Berikut contoh tampilan hasil pemeriksaan untuk keperluan demonstrasi:</p>
+  <p>Dengan hormat, berikut hasil pemeriksaan laboratorium pasien tersebut:</p>
   ${n.length?'<div class="geser"><table class="hasil"><tr><th>No</th><th>Pemeriksaan</th><th>Hasil</th><th>Satuan</th><th>Nilai rujukan</th><th>Keterangan</th></tr>'+n.map((a,i)=>`<tr><td>${i+1}</td><td>${a.nama}</td><td>${a.x}</td><td>${a.sat}</td><td>${a.ruj}</td><td class="${a.ket==='Normal'?'':'tanda'}">${a.ket}${a.arti?`<br><small>${a.arti}</small>`:''}</td></tr>`).join('')+'</table></div>':''}
   ${n.length?`<p><b>Kesimpulan:</b> ${kesimpulan(n)}</p>`:''}
-  ${r.cat?`<p><b>Catatan:</b> ${esc(r.cat)}</p>`:''}
-  <p class="kecil">Keterangan ini bukan diagnosis atau nasihat medis. Nilai rujukan pada contoh ini bukan pengganti evaluasi tenaga kesehatan.</p>
-  <div class="ttd"><div>Petugas (contoh)<br><br><br><br>(.............................)</div><div>Tanggal: ${esc(r.tgl)}<br>Penanggung Jawab (contoh)<br><br><br>(.............................)</div></div>
-  <div class="contoh">DEMO SAJA. BUKAN DOKUMEN RESMI, HASIL MEDIS NYATA, ATAU BUKTI PEMERIKSAAN.</div></div>
+  ${r.cat?`<p><b>Catatan dokter:</b> ${esc(r.cat)}</p>`:''}
+  <p class="kecil">Keterangan ini bukan diagnosis. Diagnosis hanya ditentukan oleh dokter. Nilai rujukan untuk orang dewasa.</p>
+  <div class="ttd"><div>Petugas Lab<br><br><br><br>(.............................)</div><div>Palembang, ${esc(r.tgl)}<br>Kepala Laboratorium<br><br><br>(.............................)</div></div>
+  <div class="contoh">CONTOH UNTUK TUGAS / DEMONSTRASI. BUKAN DOKUMEN RESMI.</div></div>
   <button onclick="print()">Cetak / Simpan PDF</button>`;
 }
 function tampil(){
-  const v=document.getElementById('v'),notice=v.querySelector('.notice');
-  try{if(!location.hash.startsWith('#r='))throw 0;const r=JSON.parse(decodeURIComponent(location.hash.slice(3)));if(!r||!r.v||typeof r.v!=='object')throw 0;v.innerHTML=notice.outerHTML+surat(r)}
-  catch(e){v.innerHTML=notice.outerHTML+'<div class="box">Pindai kode QR simulasi hasil untuk menampilkan contoh laporan. Jangan gunakan data pasien nyata.</div>'}
+  const v=document.getElementById('v');
+  try{if(!location.hash.startsWith('#r='))throw 0;v.innerHTML=surat(JSON.parse(decodeURIComponent(location.hash.slice(3))))}
+  catch(e){v.innerHTML='<div class="box">Pindai kode QR hasil dari aplikasi Laboratorium Medika.</div>'}
 }
 addEventListener('hashchange',tampil);tampil();
 </script></body></html>
